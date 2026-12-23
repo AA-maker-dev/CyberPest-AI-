@@ -31,7 +31,7 @@ Open **Fine-tuning data**, add instruction/response examples, and export JSONL w
 
 Ollama's downloaded model is packaged for inference; it is not the original training checkpoint. Fine-tuning requires a compatible Hugging Face model checkpoint (local path or model ID), an installed LLaMA Factory environment, and a supported GPU. A 27B QLoRA run can require substantial VRAM and disk space. Use a Linux environment or WSL2 with a CUDA-compatible NVIDIA setup, and install LLaMA Factory and its dependencies following its instructions for your CUDA/PyTorch versions.
 
-From the project directory in Linux/WSL, run:
+From the same project folder in Linux/WSL (for a Windows checkout, open it under `/mnt/d/...` so it uses the app's saved dataset), run:
 
 ```bash
 bash training/run_train.sh /path/to/compatible-qwen-huggingface-checkpoint

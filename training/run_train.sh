@@ -9,7 +9,7 @@ fi
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SOURCE_DATASET="$ROOT_DIR/data/training/dataset.jsonl"
-TRAINING_DIR="$ROOT_DIR/training"
+TRAINING_DIR="$ROOT_DIR/data/training"
 BASE_MODEL="$1"
 OUTPUT_DIR="${2:-$ROOT_DIR/data/training/lora-output}"
 
@@ -22,7 +22,7 @@ if ! command -v llamafactory-cli >/dev/null 2>&1; then
   exit 1
 fi
 
-cp "$SOURCE_DATASET" "$TRAINING_DIR/dataset.jsonl"
+cp "$ROOT_DIR/training/dataset_info.json" "$TRAINING_DIR/dataset_info.json"
 CONFIG_FILE="$ROOT_DIR/data/training/lora_config.yaml"
 python - "$BASE_MODEL" "$OUTPUT_DIR" "$CONFIG_FILE" "$TRAINING_DIR" <<'PY'
 import json
