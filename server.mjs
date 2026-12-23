@@ -14,6 +14,7 @@ const port = Number(process.env.PORT || 3000);
 const ollamaHost = (process.env.OLLAMA_HOST || "http://127.0.0.1:11434").replace(/\/+$/, "");
 const maxJsonBytes = 2 * 1024 * 1024;
 const allowedDocumentExtensions = new Set([".txt", ".md", ".json", ".csv"]);
+const allowedOrigins = new Set([`http://127.0.0.1:${port}`, `http://localhost:${port}`]);
 
 await Promise.all([
   mkdir(knowledgeDir, { recursive: true }),
@@ -162,6 +163,11 @@ async function getTrainingExamples() {
 }
 
 async function handleApi(request, response, url) {
+  const origin = request.headers.origin;
+  if (origin && !allowedOrigins.has(origin)) {
+    return sendJson(response, 403, { error: "Requests must come from this local app." });
+  }
+
   if (url.pathname === "/api/status" && request.method === "GET") {
     try {
       const [tagsResponse, versionResponse] = await Promise.all([
@@ -280,7 +286,7 @@ async function handleApi(request, response, url) {
       upstream = await fetch(`${ollamaHost}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ model: body.model, messages, stream: true })
+        body: JSON.stringify({ model: body.model, messages, think: false, stream: true })
       });
     } catch {
       return sendJson(response, 503, { error: `Could not connect to Ollama at ${ollamaHost}.` });

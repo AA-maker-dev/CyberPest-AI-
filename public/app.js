@@ -182,7 +182,7 @@ async function sendMessage(messageText = elements.promptInput.value) {
       signal: state.abortController.signal,
       body: JSON.stringify({
         model: elements.modelSelect.value,
-        messages: [systemMessage, ...state.messages.slice(0, -1)].map((item) => ({
+        messages: [systemMessage, ...state.messages.slice(0, -1).slice(-59)].map((item) => ({
           role: item.role,
           content: item.content
         })),
@@ -368,8 +368,10 @@ async function updateExamples(examples) {
     });
     state.examples = examples;
     renderExamples();
+    return true;
   } catch (error) {
     showToast(error.message, "error");
+    return false;
   }
 }
 
@@ -427,7 +429,8 @@ document.getElementById("training-form").addEventListener("submit", async (event
   const output = document.getElementById("example-output").value.trim();
   if (!instruction || !output) return showToast("Add both an instruction and an ideal response.", "error");
   const categoryPrefix = category === "defensive-security" ? "[Defensive cybersecurity] " : "[Frontend engineering] ";
-  await updateExamples([...state.examples, { instruction: `${categoryPrefix}${instruction}`, input, output }]);
+  const saved = await updateExamples([...state.examples, { instruction: `${categoryPrefix}${instruction}`, input, output }]);
+  if (!saved) return;
   document.getElementById("training-form").reset();
   showToast("Training example saved locally.", "success");
 });
