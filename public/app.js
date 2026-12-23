@@ -33,7 +33,7 @@ const systemMessage = {
   content: "You are a professional assistant for frontend engineering and defensive cybersecurity. Use a polished, respectful, concise tone. Do not use emojis or emoticons. Give practical, clear answers. For cybersecurity, focus on secure coding, risk reduction, detection, incident response, threat modeling, and authorized learning environments. Do not assist with unauthorized access or harm. Ask clarifying questions when requirements are unclear."
 };
 
-const preferredModels = ["qwen3.8:27b", "qwen3.5:9b"];
+const preferredModels = ["r10n-frontend", "r10n-cybersecurity", "r10n-fullstack"];
 
 function showToast(message, kind = "info") {
   const toast = document.createElement("div");
@@ -74,8 +74,8 @@ async function refreshStatus() {
     elements.modelSelect.replaceChildren();
     if (state.models.length === 0) {
       const option = document.createElement("option");
-      option.value = "qwen3.8:27b";
-      option.textContent = "qwen3.8:27b · not found";
+      option.value = "r10n-frontend";
+      option.textContent = "r10n-frontend · not found";
       elements.modelSelect.append(option);
     } else {
       for (const model of state.models) {
@@ -86,7 +86,7 @@ async function refreshStatus() {
       }
       elements.modelSelect.value = state.models.some((model) => model.name === currentModel)
         ? currentModel
-        : state.models.find((model) => model.name === "qwen3.8:27b")?.name || state.models[0].name;
+        : state.models.find((model) => model.name === "r10n-frontend")?.name || state.models[0].name;
     }
     elements.runtimeLabel.textContent = "Ollama connected";
     elements.sidebarStatus.textContent = `${state.models.length} local model${state.models.length === 1 ? "" : "s"} ready`;
@@ -114,7 +114,7 @@ function setPage(page) {
 
 function saveChat() {
   try {
-    localStorage.setItem("qwen-local-chat", JSON.stringify(state.messages));
+    localStorage.setItem("r10n-local-chat", JSON.stringify(state.messages));
   } catch {
     showToast("This chat is too large to save in browser storage.", "error");
   }
@@ -441,7 +441,7 @@ elements.clearDataset.addEventListener("click", async () => {
 });
 
 try {
-  const saved = JSON.parse(localStorage.getItem("qwen-local-chat") || "[]");
+  const saved = JSON.parse(localStorage.getItem("r10n-local-chat") || "[]");
   if (Array.isArray(saved)) state.messages = saved.filter((item) =>
     item && ["user", "assistant"].includes(item.role) && typeof item.content === "string"
   );

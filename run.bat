@@ -19,7 +19,7 @@ if errorlevel 1 (
 node -e "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
 if not errorlevel 1 goto open_browser
 
-start "Qwen Local Workbench" /D "%~dp0" cmd /k "node server.mjs"
+start "R10N" /D "%~dp0" cmd /k "node server.mjs"
 set /a attempts=0
 
 :wait_for_server
@@ -31,7 +31,7 @@ if %attempts% geq 15 goto server_error
 goto wait_for_server
 
 :server_error
-echo The workbench did not start. Check the Qwen Local Workbench window for errors.
+echo R10N did not start. Check the server window for errors.
 pause
 exit /b 1
 

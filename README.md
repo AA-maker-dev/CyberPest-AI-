@@ -1,4 +1,4 @@
-# Qwen Local Workbench
+# R10N
 
 A private local chat interface for an Ollama model, with an optional document knowledge base and a dataset builder for separate LoRA fine-tuning.
 
