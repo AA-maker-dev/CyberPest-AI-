@@ -54,7 +54,7 @@ values = {
     "num_train_epochs": "3.0",
     "lr_scheduler_type": "cosine",
     "warmup_ratio": "0.1",
-    "bf16": "true",
+    "fp16": "true",
     "gradient_checkpointing": "true",
     "quantization_bit": "4",
     "quantization_method": "bitsandbytes",

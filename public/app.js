@@ -167,7 +167,6 @@ async function sendMessage(messageText = elements.promptInput.value) {
   }
 
   elements.promptInput.value = "";
-  elements.promptInput.style.height = "auto";
   addMessage("user", content);
   state.messages.push({ role: "assistant", content: "" });
   renderMessages();
@@ -230,13 +229,12 @@ async function sendMessage(messageText = elements.promptInput.value) {
       } else {
         showToast(error.message, "error");
       }
-      saveChat();
     } else if (state.messages[state.messages.length - 1]?.role === "assistant" &&
       !state.messages[state.messages.length - 1].content) {
       state.messages.pop();
       renderMessages();
-      saveChat();
     }
+    saveChat();
   } finally {
     state.abortController = null;
     setSending(false);
@@ -382,7 +380,7 @@ function downloadDataset() {
   link.href = URL.createObjectURL(blob);
   link.download = "frontend-defensive-security.jsonl";
   link.click();
-  URL.revokeObjectURL(link.href);
+  window.setTimeout(() => URL.revokeObjectURL(link.href), 0);
 }
 
 document.querySelectorAll(".nav-item").forEach((button) => {
@@ -400,10 +398,6 @@ document.getElementById("new-chat").addEventListener("click", () => {
 document.getElementById("refresh-status").addEventListener("click", refreshStatus);
 elements.sendButton.addEventListener("click", () => sendMessage());
 elements.stopButton.addEventListener("click", () => state.abortController?.abort());
-elements.promptInput.addEventListener("input", () => {
-  elements.promptInput.style.height = "auto";
-  elements.promptInput.style.height = `${Math.min(elements.promptInput.scrollHeight, 180)}px`;
-});
 elements.promptInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();

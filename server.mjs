@@ -42,13 +42,20 @@ async function readJson(request) {
     chunks.push(chunk);
   }
 
+  let value;
   try {
-    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    value = JSON.parse(Buffer.concat(chunks).toString("utf8"));
   } catch {
     const error = new Error("Request body must be valid JSON.");
     error.status = 400;
     throw error;
   }
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    const error = new Error("Request body must be a JSON object.");
+    error.status = 400;
+    throw error;
+  }
+  return value;
 }
 
 function safeDocumentId(id) {

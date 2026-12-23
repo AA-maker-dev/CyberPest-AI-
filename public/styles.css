@@ -167,7 +167,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .composer-wrap { position: sticky; bottom: 0; width: min(100% - 48px, 740px); margin: auto; padding: 8px 0 16px; background: linear-gradient(180deg, #11131100, #111311 14%); }
 .composer-box { padding: 12px 12px 9px; border: 1px solid #353b33; border-radius: 12px; background: #1b1e1b; box-shadow: 0 12px 38px #00000028; }
 .composer-box:focus-within { border-color: #546345; }
-.composer-box textarea { display: block; width: 100%; min-height: 38px; max-height: 180px; resize: none; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 13px; line-height: 1.6; }
+.composer-box textarea { display: block; width: 100%; min-height: 38px; max-height: 180px; field-sizing: content; resize: none; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 13px; line-height: 1.6; }
 .composer-box textarea::placeholder { color: #737b70; }
 .composer-toolbar, .composer-tools, .composer-actions { display: flex; align-items: center; }
 .composer-toolbar { justify-content: space-between; margin-top: 5px; }
