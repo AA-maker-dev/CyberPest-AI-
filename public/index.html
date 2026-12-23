@@ -119,7 +119,7 @@
                       <span class="local-tag"><span class="dot"></span>Local only</span>
                     </div>
                     <div class="composer-actions">
-                      <select id="model-select" aria-label="Select model"><option value="qwen3.8:27b">qwen3.8:27b</option></select>
+                      <select id="model-select" aria-label="Select model"><option value="r10n-frontend">r10n-frontend</option></select>
                       <button class="btn-primary" id="send-button" type="button" aria-label="Send message">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                           <line x1="12" y1="19" x2="12" y2="5" stroke="#090909" stroke-width="2" stroke-linecap="round"/>
@@ -201,7 +201,7 @@
               <div class="train-command">
                 <span class="label">After export · Linux / WSL + NVIDIA GPU</span>
                 <p>Prepare a compatible Hugging Face checkpoint and LLaMA Factory, then run:</p>
-                <code>bash training/run_train.sh /path/to/qwen-checkpoint</code>
+                 <code>bash training/run_train.sh /path/to/r10n-checkpoint</code>
                 <small>The included script starts a QLoRA/LoRA supervised fine-tuning run. The checkpoint must match your model architecture; the Ollama package alone is not enough.</small>
               </div>
             </div>
