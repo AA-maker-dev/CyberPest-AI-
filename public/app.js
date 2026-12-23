@@ -139,7 +139,7 @@ function renderMessages() {
     content.className = "message-content";
     const label = document.createElement("div");
     label.className = "message-label";
-    label.textContent = message.role === "user" ? "You" : "Qwen";
+    label.textContent = message.role === "user" ? "You" : "R10N";
     const text = document.createElement("div");
     text.className = "message-text";
     text.textContent = message.content;
