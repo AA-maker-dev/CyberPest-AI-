@@ -1,0 +1,12 @@
+{
+  "name": "qwen-local-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local chat, knowledge base, and fine-tuning data workbench for Ollama",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

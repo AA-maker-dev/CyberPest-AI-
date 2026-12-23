@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111311">
+    <title>Qwen Local Workbench</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Qwen Local Workbench home">
+          <span class="brand-mark" aria-hidden="true">q</span>
+          <span class="brand-copy"><strong>qwen local</strong><small>PERSONAL WORKBENCH</small></span>
+        </a>
+
+        <button class="new-chat-button" id="new-chat" type="button"><span aria-hidden="true">＋</span> New chat</button>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="primary-nav" aria-label="Workspace">
+          <button class="nav-item active" data-page="chat" type="button"><span class="nav-icon" aria-hidden="true">◉</span> Chat <span class="nav-shortcut">01</span></button>
+          <button class="nav-item" data-page="knowledge" type="button"><span class="nav-icon" aria-hidden="true">▤</span> Knowledge base <span class="nav-shortcut">02</span></button>
+          <button class="nav-item" data-page="training" type="button"><span class="nav-icon" aria-hidden="true">⌁</span> Fine-tuning data <span class="nav-shortcut">03</span></button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="local-card">
+          <div class="local-card-heading"><span class="pulse-dot"></span><span id="sidebar-status">Checking local runtime</span></div>
+          <p>Conversations and documents stay on this computer.</p>
+          <button id="refresh-status" type="button" class="text-button">Refresh connection <span aria-hidden="true">↻</span></button>
+        </div>
+        <div class="sidebar-footer"><span class="lock-icon" aria-hidden="true">▣</span> Private by default <span class="footer-version">LOCAL</span></div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-divider">/</span><strong id="page-title">Chat</strong></div>
+          <div class="topbar-right">
+            <span class="runtime-pill"><span class="status-dot" id="runtime-dot"></span><span id="runtime-label">Connecting</span></span>
+            <button type="button" class="avatar" aria-label="Local user">A</button>
+          </div>
+        </header>
+
+        <section class="page chat-page" id="page-chat">
+          <div class="chat-layout">
+            <div class="chat-scroll-area" id="chat-scroll">
+              <div class="welcome" id="welcome">
+                <div class="welcome-orbit"><span class="orbit-core">q</span><span class="orbit-ring ring-one"></span><span class="orbit-ring ring-two"></span><span class="orbit-star star-one">✳</span><span class="orbit-star star-two">✦</span></div>
+                <p class="eyebrow"><span class="eyebrow-line"></span> YOUR LOCAL AI, READY WHEN YOU ARE</p>
+                <h1>Make something<br><span>worth thinking about.</span></h1>
+                <p class="welcome-copy">A private space to build, learn, and figure things out with Qwen. What are we working on?</p>
+                <div class="prompt-grid">
+                  <button class="prompt-card" data-prompt="Help me plan a modern frontend project. Start by asking what I want to build."><span class="prompt-icon lavender">✳</span><span><strong>Build a frontend</strong><small>Turn an idea into a polished interface</small></span><span class="card-arrow">↗</span></button>
+                  <button class="prompt-card" data-prompt="Explain a secure coding concept with a practical example and remediation guidance."><span class="prompt-icon mint">⌘</span><span><strong>Learn secure coding</strong><small>Understand risks and how to prevent them</small></span><span class="card-arrow">↗</span></button>
+                  <button class="prompt-card" data-prompt="Help me review the accessibility and responsive behavior of a frontend design."><span class="prompt-icon peach">◫</span><span><strong>Review a design</strong><small>Accessibility, responsiveness, and UX</small></span><span class="card-arrow">↗</span></button>
+                  <button class="prompt-card" data-prompt="Help me create a safe, defensive cybersecurity learning plan. Focus on secure development and authorized environments."><span class="prompt-icon blue">⌁</span><span><strong>Explore cybersecurity</strong><small>Practice defensively and responsibly</small></span><span class="card-arrow">↗</span></button>
+                </div>
+              </div>
+              <div class="messages" id="messages" aria-live="polite"></div>
+            </div>
+
+            <div class="composer-wrap">
+              <div class="composer-box">
+                <textarea id="prompt-input" rows="1" maxlength="20000" placeholder="Message Qwen..." aria-label="Message Qwen"></textarea>
+                <div class="composer-toolbar">
+                  <div class="composer-tools">
+                    <label class="knowledge-toggle" title="Include relevant excerpts from your local knowledge base">
+                      <input id="use-knowledge" type="checkbox">
+                      <span class="toggle-track"><span></span></span>
+                      <span>Use knowledge base</span>
+                    </label>
+                    <span class="toolbar-separator"></span>
+                    <span class="local-only-label"><span aria-hidden="true">▣</span> Local</span>
+                  </div>
+                  <div class="composer-actions">
+                    <select id="model-select" aria-label="Select model"><option value="qwen3.8:27b">qwen3.8:27b</option></select>
+                    <button class="send-button" id="send-button" type="button" aria-label="Send message"><span aria-hidden="true">↑</span></button>
+                    <button class="stop-button" id="stop-button" type="button" hidden>Stop</button>
+                  </div>
+                </div>
+              </div>
+              <p class="composer-note">Qwen can make mistakes. Check important information. Your chats stay in this browser.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="page content-page" id="page-knowledge" hidden>
+          <div class="page-intro">
+            <p class="eyebrow"><span class="eyebrow-line"></span> YOUR PRIVATE REFERENCE LIBRARY</p>
+            <h1>Knowledge <span>base</span></h1>
+            <p>Add your own notes and guides. When enabled in chat, relevant passages are retrieved and shared with your local model.</p>
+          </div>
+          <div class="info-banner"><span class="banner-icon">i</span><p><strong>Local retrieval, not model training.</strong> Files remain on this computer. The app searches relevant text and includes matching excerpts in a chat request; it does not change Qwen's weights.</p></div>
+          <label class="upload-zone" for="knowledge-file">
+            <span class="upload-icon">↑</span><strong>Drop a file here or <span>browse files</span></strong>
+            <small>Plain text documents · TXT, MD, JSON, CSV · Up to 1 MB each</small>
+            <input id="knowledge-file" type="file" accept=".txt,.md,.json,.csv,text/plain,application/json,text/csv">
+          </label>
+          <div class="section-heading"><div><h2>Your documents</h2><p id="document-count">Loading your library...</p></div></div>
+          <div class="document-list" id="document-list"></div>
+        </section>
+
+        <section class="page content-page" id="page-training" hidden>
+          <div class="page-intro">
+            <p class="eyebrow"><span class="eyebrow-line"></span> BUILD A BETTER SPECIALIST</p>
+            <h1>Fine-tuning <span>data</span></h1>
+            <p>Create instruction examples for frontend engineering and defensive cybersecurity. Save and export a JSONL dataset for a separate LoRA training run.</p>
+          </div>
+          <div class="info-banner warning-banner"><span class="banner-icon">!</span><p><strong>Training needs a different model file.</strong> Ollama's 17 GB download is for inference, not fine-tuning. LoRA needs the compatible original Hugging Face checkpoint and a supported GPU training setup. Keep examples focused on secure, authorized, defensive work.</p></div>
+          <div class="training-grid">
+            <form class="training-form" id="training-form">
+              <div class="section-heading form-heading"><div><h2>Add an example</h2><p>Each example teaches a pattern through an instruction and ideal response.</p></div></div>
+              <label class="field-label" for="example-category">Focus area</label>
+              <select id="example-category" class="field-control">
+                <option value="frontend">Frontend engineering</option>
+                <option value="defensive-security">Defensive cybersecurity</option>
+              </select>
+              <label class="field-label" for="example-instruction">Instruction <span>Required</span></label>
+              <textarea class="field-control field-textarea" id="example-instruction" maxlength="10000" required placeholder="e.g. Build an accessible, responsive sign-in form in React."></textarea>
+              <label class="field-label" for="example-input">Context <span>Optional</span></label>
+              <textarea class="field-control field-textarea short-textarea" id="example-input" maxlength="10000" placeholder="Add relevant requirements or context."></textarea>
+              <label class="field-label" for="example-output">Ideal response <span>Required</span></label>
+              <textarea class="field-control field-textarea" id="example-output" maxlength="20000" required placeholder="Write the kind of response you want the model to learn."></textarea>
+              <button class="primary-button" type="submit"><span aria-hidden="true">＋</span> Save training example</button>
+            </form>
+
+            <div class="dataset-panel">
+              <div class="section-heading"><div><h2>Your dataset <span class="count-badge" id="example-count">0</span></h2><p>Saved locally in JSONL format.</p></div></div>
+              <div class="example-list" id="example-list"></div>
+              <div class="dataset-actions">
+                <button class="secondary-button" id="download-dataset" type="button" disabled><span aria-hidden="true">↓</span> Export JSONL</button>
+                <button class="text-button danger-text" id="clear-dataset" type="button" disabled>Clear dataset</button>
+              </div>
+              <div class="train-command">
+                <span class="command-label">AFTER EXPORT · LINUX / WSL + NVIDIA GPU</span>
+                <p>Prepare a compatible Hugging Face checkpoint and LLaMA Factory, then run:</p>
+                <code>bash training/run_train.sh /path/to/qwen-checkpoint</code>
+                <small>The included script starts a QLoRA/LoRA supervised fine-tuning run. The checkpoint must match your model architecture; the Ollama package alone is not enough.</small>
+              </div>
+            </div>
+          </div>
+          <div class="safety-note"><span aria-hidden="true">◇</span><p><strong>Responsible dataset guidance</strong> Keep examples about secure coding, threat modeling, detection, incident response, and authorized lab learning. Do not include real credentials, private customer data, or instructions for unauthorized access.</p></div>
+        </section>
+      </main>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  </body>
+</html>

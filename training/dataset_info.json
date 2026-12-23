@@ -1,0 +1,10 @@
+{
+  "frontend_defensive_security": {
+    "file_name": "dataset.jsonl",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  }
+}
