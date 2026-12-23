@@ -14,6 +14,8 @@ A private local chat interface for an Ollama model, with an optional document kn
 
 4. Open <http://127.0.0.1:3000>.
 
+On Windows, you can instead double-click `run.bat`; it starts the local server and opens the app in your browser. Node.js 18+ and Ollama must already be installed, and Ollama should be running.
+
 The app discovers local models from Ollama and selects `qwen3.8:27b` when present. It listens only on `127.0.0.1`. If Ollama uses a different local address, set `OLLAMA_HOST` before starting the server:
 
 ```powershell

@@ -33,6 +33,8 @@ const systemMessage = {
   content: "You are a helpful assistant for frontend engineering and defensive cybersecurity. Give practical, clear answers. For cybersecurity, focus on secure coding, risk reduction, detection, incident response, threat modeling, and authorized learning environments. Do not assist with unauthorized access or harm. Ask clarifying questions when requirements are unclear."
 };
 
+const preferredModels = ["qwen3.8:27b", "qwen3.5:9b"];
+
 function showToast(message, kind = "info") {
   const toast = document.createElement("div");
   toast.className = `toast ${kind}`;
@@ -62,7 +64,12 @@ async function refreshStatus() {
   try {
     const result = await api("/api/status");
     if (!result.ok) throw new Error(result.error || "Ollama is unavailable.");
-    state.models = result.models || [];
+    state.models = (result.models || []).slice().sort((a, b) => {
+      const aPriority = preferredModels.indexOf(a.name);
+      const bPriority = preferredModels.indexOf(b.name);
+      return (aPriority < 0 ? preferredModels.length : aPriority) -
+        (bPriority < 0 ? preferredModels.length : bPriority);
+    });
     const currentModel = elements.modelSelect.value;
     elements.modelSelect.replaceChildren();
     if (state.models.length === 0) {
