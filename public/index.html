@@ -4,19 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#090909">
-    <title>Qwen Local Workbench</title>
+    <title>R10N</title>
     <link rel="stylesheet" href="/styles.css">
     <script src="/app.js" defer></script>
   </head>
   <body>
     <div class="app-shell">
       <aside class="sidebar">
-        <a class="brand" href="/" aria-label="Qwen Local Workbench home">
+        <a class="brand" href="/" aria-label="R10N home">
           <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
             <rect width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
             <text x="12" y="17" text-anchor="middle" fill="currentColor">q</text>
           </svg>
-          <div class="brand-copy"><strong>Qwen Local</strong><span>Workbench</span></div>
+          <div class="brand-copy"><strong>R10N</strong><span>Workbench</span></div>
         </a>
 
         <button class="nav-button" id="new-chat" type="button">
@@ -86,7 +86,7 @@
                 <div class="welcome-mark">q</div>
                 <p class="eyebrow"><span class="eyebrow-line"></span>A private space to build and learn</p>
                 <h1>Start a conversation.<span> Everything stays local.</span></h1>
-                <p>Chat with your local Ollama model. Add documents to the knowledge base so Qwen can reference them while you work.</p>
+                <p>Chat with your local Ollama model. Add documents to the knowledge base so R10N can reference them while you work.</p>
                 <div class="prompt-list">
                   <button class="prompt-card" data-prompt="Help me plan a modern frontend project. Start by asking what I want to build." type="button">
                     <strong class="lead">Build a frontend</strong><span class="desc">Turn an idea into a polished interface</span>
@@ -108,7 +108,7 @@
             <div class="composer-wrap">
               <div class="composer-box">
                 <div class="composer-inner">
-                  <textarea id="prompt-input" rows="1" maxlength="20000" placeholder="Message Qwen..." aria-label="Message Qwen"></textarea>
+                  <textarea id="prompt-input" rows="1" maxlength="20000" placeholder="Message R10N..." aria-label="Message R10N"></textarea>
                   <div class="composer-toolbar">
                     <div class="composer-tools">
                       <label class="knowledge-toggle" title="Include relevant excerpts from your local knowledge base">
@@ -130,7 +130,7 @@
                     </div>
                   </div>
                 </div>
-                <p class="composer-note">Qwen can make mistakes. Check important information. Your chats stay in this browser.</p>
+                <p class="composer-note">R10N can make mistakes. Check important information. Your chats stay in this browser.</p>
               </div>
             </div>
           </div>
@@ -142,7 +142,7 @@
             <h1>Knowledge <span>base</span></h1>
             <p>Add your own notes and guides. When enabled in chat, relevant passages are retrieved and shared with your local model. Files remain on this computer.</p>
           </div>
-          <div class="banner"><span class="dot-icon">i</span><p><strong>Local retrieval, not model training.</strong> The app searches relevant text and includes matching excerpts in a chat request; it does not change Qwen's weights.</p></div>
+          <div class="banner"><span class="dot-icon">i</span><p><strong>Local retrieval, not model training.</strong> The app searches relevant text and includes matching excerpts in a chat request; it does not change R10N's weights.</p></div>
           <label class="upload-zone" for="knowledge-file">
             <svg class="upload-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
