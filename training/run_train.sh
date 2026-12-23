@@ -34,7 +34,7 @@ def yaml_string(value):
 
 values = {
     "model_name_or_path": yaml_string(base_model),
-    "stage": "sft",
+    "stage": "sft",7ty
     "do_train": "true",
     "finetuning_type": "lora",
     "lora_target": "all",
